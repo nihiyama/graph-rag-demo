@@ -1,0 +1,16 @@
+version: "3"
+
+dotenv: ['.env']
+
+includes:
+  app: ".tasks/Taskfile.app.yaml"
+  codex: ".tasks/Taskfile.codex.yaml"
+  docker: ".tasks/Taskfile.docker.yaml"
+
+tasks:
+  default:
+    dir: "{{.USER_WORKING_DIR}}"
+    desc: show command
+    cmds:
+      - task --list-all --sort none
+    silent: true

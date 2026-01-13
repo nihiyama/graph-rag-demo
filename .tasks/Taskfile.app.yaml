@@ -1,0 +1,16 @@
+version: "3"
+
+tasks:
+  run:
+    desc: run app
+    dir: "{{.ROOT_DIR}}"
+    cmds:
+      - cmd: uv run main.py
+    silent: true
+  
+  setup:
+    desc: setup app
+    dir: "{{.ROOT_DIR}}"
+    cmds:
+      - cmd: echo setup
+    silent: true

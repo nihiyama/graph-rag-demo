@@ -1,0 +1,18 @@
+version: "3"
+
+tasks:
+  dup:
+    dir: "{{.ROOT_DIR}}"
+    desc: run docker up
+    cmds:
+      - |
+        docker compose up -d
+    silent: true
+  dbrm:
+    dir: "{{.ROOT_DIR}}"
+    desc: run db rm
+    cmds:
+      - |
+        docker compose down; 
+        docker volume rm neo4j_data;
+    silent: true
