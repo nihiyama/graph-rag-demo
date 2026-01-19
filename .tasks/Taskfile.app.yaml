@@ -5,7 +5,7 @@ tasks:
     desc: run app
     dir: "{{.ROOT_DIR}}"
     cmds:
-      - cmd: uv run main.py
+      - cmd: uv run python -m src.main {{.CLI_ARGS}}
     silent: true
   
   setup:

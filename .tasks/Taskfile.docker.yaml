@@ -1,7 +1,7 @@
 version: "3"
 
 tasks:
-  dup:
+  up:
     dir: "{{.ROOT_DIR}}"
     desc: run docker up
     cmds:
@@ -14,5 +14,7 @@ tasks:
     cmds:
       - |
         docker compose down; 
-        docker volume rm neo4j_data;
+        docker volume rm graph-rag-demo_neo4j_data;
+        docker volume rm graph-rag-demo_neo4j_logs;
+        docker volume rm graph-rag-demo_neo4j_plugins;
     silent: true

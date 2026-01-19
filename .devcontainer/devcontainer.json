@@ -23,8 +23,12 @@
 	},
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// "forwardPorts": [],
-	"runArgs": ["--name=graph-rag-demo-devcontainer"],
+	"forwardPorts": [7474, 7687],
+	"portsAttributes": {
+		"7474": { "label": "Neo4j Browser", "onAutoForward": "openBrowser" },
+		"7687": { "label": "Neo4j Bolt" }
+	},
+	"runArgs": ["--name=graph-rag-demo-devcontainer", "-p", "7474:7474", "-p", "7687:7687"],
 
 	// Use 'postCreateCommand' to run commands after the container is created.
 	"postCreateCommand": "./.devcontainer/post_create_command.sh",
